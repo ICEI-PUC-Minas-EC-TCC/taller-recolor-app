@@ -65,7 +65,7 @@
       "dist/**",
       "src/backend/**/*.py",
       "src/assets/app-icon2.ico",
-      "docs/TCC/fontes/regras_pictoricas.json",
+      "docs/fontes/regras_pictoricas.json",
       "package.json"
     ],
     "asarUnpack": [

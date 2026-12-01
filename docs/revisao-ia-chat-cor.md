@@ -327,7 +327,7 @@ local e gratuito para conversar, com o GPT chamado só quando ele confirma.
 Gasto total do ciclo: US$ 1,14 (T3 v1 0,288 + T4b 0,287 + T4b' 0,304 + T3 v2
 0,207 + dois testes no app 0,046).
 
-**Base de regras** (`docs/TCC/fontes/regras_pictoricas.json`, 10 regras com
+**Base de regras** (`docs/fontes/regras_pictoricas.json`, 10 regras com
 fonte, página, tipo de fonte e período). A mais útil é o depoimento de
 Morassi (2004, p. 107): cinco tubos (branco, preto, vermelho-siena,
 azul-ultramar, amarelo-ocre) e "todas as cores misturadas com cinza na

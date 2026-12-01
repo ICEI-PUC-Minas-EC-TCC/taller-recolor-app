@@ -8,7 +8,7 @@
 // pomos de óleo: blanco, negro, rojo-siena, azul-ultramar, y amarillo-ocre",
 // every colour mixed with grey "en la proporción de claridad y oscuridad que
 // tenía el objeto" -- the Value Ramp's own principle. Rule base:
-// docs/TCC/fontes/regras_pictoricas.json.
+// docs/fontes/regras_pictoricas.json.
 //
 // Measured in E22 (docs/TCC/experimentos/paleta_taller.py): the real colours
 // of the five reference works fit these mixtures better than an earthy

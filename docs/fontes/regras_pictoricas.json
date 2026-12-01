@@ -1,0 +1,135 @@
+{
+ "_sobre": "Base de regras pictoricas verificaveis sobre Joaquin Torres-Garcia, no esquema de pacote_pesquisa_torres_garcia_RAG/estrutura_rag_e_finetune.md. Cada entrada e uma alegacao com a fonte, o tipo de fonte (o que o artista escreveu/ensinou vs. interpretacao de terceiros), o periodo a que se aplica e a confianca. 'teste' aponta para a medicao feita neste projeto, quando houver. Extraido em 2026-10-13 das fontes que estavam abertas; T01, T03, T07 recusaram o acesso automatico (403). As citacoes estao transcritas sem acentos: conferir a grafia no original antes de citar no TCC.",
+ "regras": [
+  {
+   "claim": "No Taller, o aluno trazia cinco tubos de oleo: branco, preto, vermelho-siena, azul-ultramar e amarelo-ocre.",
+   "source_id": "T02",
+   "quote_or_summary": "\"debia llevar a la clase un carton y cinco pomos de oleo: blanco, negro, rojo-siena, azul-ultramar, y amarillo-ocre\"",
+   "source_type": "depoimento de discipulo",
+   "author_year": "Roberto Morassi, 2004",
+   "artist_period": "Taller Torres-Garcia, Montevideo, a partir de 1941",
+   "materials": [
+    "oleo",
+    "branco",
+    "preto",
+    "vermelho-siena",
+    "azul-ultramar",
+    "amarelo-ocre"
+   ],
+   "technique": "economia de cores",
+   "confidence": "alta para o relato; nao generalizar para outros periodos",
+   "page": 107,
+   "url": "https://revistas.um.edu.uy/index.php/revistahumanidades/article/download/164/142",
+   "teste": "E22 (paleta_taller.py): as cores reais das 5 obras do corpus cabem nas misturas desses 5 tubos com dE mediano 1,7-2,1; nos 10% mais dificeis (p90) melhor que uma paleta terrosa de controle em todas (2,8-6,4 contra 3,4-9,8). Encaixar nessas misturas as cores que o GPT propos a partir de palavras reduz o erro de 12,9 para 11,6 (mediana 12,9 -> 10,4); a paleta de controle nao (12,6)."
+  },
+  {
+   "claim": "Todas as cores eram misturadas com cinza (branco + preto) na proporcao de claridade e escuridao do objeto.",
+   "source_id": "T02",
+   "quote_or_summary": "\"todos los colores debian ser mezclados con gris, formado por la combinacion de blanco y negro, en la proporcion de claridad y oscuridad que tenia el objeto\"",
+   "source_type": "depoimento de discipulo",
+   "author_year": "Roberto Morassi, 2004",
+   "artist_period": "Taller, Montevideo, a partir de 1941",
+   "technique": "cor rebaixada pelo valor tonal do objeto",
+   "confidence": "alta para o relato",
+   "page": 107,
+   "url": "https://revistas.um.edu.uy/index.php/revistahumanidades/article/download/164/142",
+   "teste": "E o principio do Value Ramp do app: o matiz vem da cor, a claridade vem do valor do pixel."
+  },
+  {
+   "claim": "A economia de cores buscava uma entonacao equilibrada do quadro; a mistura com cinza buscava uniformidade no conjunto.",
+   "source_id": "T02",
+   "quote_or_summary": "\"El fundamento de la economia de colores era que la entonacion del cuadro fuera equilibrada; el de la mezcla con gris, conseguir uniformidad en el conjunto de colores\"",
+   "source_type": "depoimento de discipulo",
+   "author_year": "Roberto Morassi, 2004",
+   "artist_period": "Taller, Montevideo, a partir de 1941",
+   "confidence": "alta para o relato",
+   "page": 107,
+   "url": "https://revistas.um.edu.uy/index.php/revistahumanidades/article/download/164/142"
+  },
+  {
+   "claim": "Os objetos eram ressaltados com uma linha preta.",
+   "source_id": "T02",
+   "quote_or_summary": "\"tambien me dijeron que los objetos debian ser resaltados con una linea negra\"; \"los mismos cinco colores y la linea negra\"",
+   "source_type": "depoimento de discipulo",
+   "author_year": "Roberto Morassi, 2004",
+   "artist_period": "Taller, Montevideo, a partir de 1941",
+   "confidence": "alta para o relato",
+   "page": "107, 109",
+   "url": "https://revistas.um.edu.uy/index.php/revistahumanidades/article/download/164/142",
+   "teste": "Base das linhas como barreira na selecao (segmentation_io.detect_lines), valida so quando as linhas fecham areas."
+  },
+  {
+   "claim": "O cinza era o denominador comum de todas as cores (como o castanho para os flamengos); alguns discipulos exageravam ate o quadro virar uma massa de cinzas.",
+   "source_id": "T02",
+   "quote_or_summary": "\"Los flamencos usaron el color castano como denominador comun, en la misma forma que Torres usaba el gris\"; \"muchos lo exageraban tanto, que el cuadro era una masa de grises que llegaban casi a un carbon sin color\"",
+   "source_type": "depoimento de discipulo",
+   "author_year": "Roberto Morassi, 2004",
+   "artist_period": "Taller, Montevideo, a partir de 1941",
+   "confidence": "alta para o relato",
+   "page": 109,
+   "url": "https://revistas.um.edu.uy/index.php/revistahumanidades/article/download/164/142"
+  },
+  {
+   "claim": "O mestre usava as mesmas formulas, mas sempre fazia uma cor 'cantar' no quadro.",
+   "source_id": "T02",
+   "quote_or_summary": "\"El Maestro usaba las mismas formulas, pero con un rasgo singular: siempre habia un color que el hacia 'cantar' en sus cuadros\"",
+   "source_type": "depoimento de discipulo",
+   "author_year": "Roberto Morassi, 2004",
+   "artist_period": "obra de Torres-Garcia no periodo do Taller",
+   "confidence": "media: observacao de um discipulo, sem lista de obras",
+   "page": 109,
+   "url": "https://revistas.um.edu.uy/index.php/revistahumanidades/article/download/164/142",
+   "teste": "Compativel com E22: as cores mais extremas (p90) sao as que as misturas dos 5 tubos explicam melhor que a paleta de controle."
+  },
+  {
+   "claim": "Representar a cor, nao imitar a cor do objeto; a harmonizacao total do quadro importa mais que a semelhanca.",
+   "source_id": "T02",
+   "quote_or_summary": "\"no importa cuales sean, se deben 'representar' y no 'imitar' en un cuadro\"; \"lo primordial es la armonizacion total de la obra\"",
+   "source_type": "depoimento de discipulo",
+   "author_year": "Roberto Morassi, 2004",
+   "artist_period": "Taller, Montevideo, a partir de 1941",
+   "confidence": "alta para o relato",
+   "page": "107-108",
+   "url": "https://revistas.um.edu.uy/index.php/revistahumanidades/article/download/164/142"
+  },
+  {
+   "claim": "Licao 42, 'Tono y color': o verdadeiro pintor deve operar com tons e nao com cores.",
+   "source_id": "T13 (citando Torres-Garcia, Universalismo constructivo, 1944, Licao 42)",
+   "quote_or_summary": "\"el verdadero pintor debe operar con tonos y no con colores\" (traducao/citacao via Goni)",
+   "source_type": "texto do artista, citado por pesquisadora",
+   "author_year": "Torres-Garcia, 1944; citado por Ana Laura Goni",
+   "artist_period": "teoria do universalismo construtivo (anos 1940)",
+   "confidence": "media ate conferir no original (T27)",
+   "page": null,
+   "url": "https://www.reddoctorados-arquitectura.edu.ar/doctorandos/del-manifiesto-al-paisaje-urbano-murales-del-taller-torres-garcia-en-uruguay-1942-1972/",
+   "teste": "Coerente com T1 (curva_sementes.py): os tres valores (sombra, meio, luz) por regiao rendem mais que marcar cores soltas."
+  },
+  {
+   "claim": "Em Madera planos de color (1929), paleta de tons escuros, quentes e muito matizados, em vez das cores elementares do neoplasticismo; oleos muito diluidos e esfregados sobre madeira.",
+   "source_id": "T17",
+   "quote_or_summary": "\"una paleta de tonos oscuros, calidos y muy matizados\"; \"oleos muy diluidos y frotados\"",
+   "source_type": "ficha de museu",
+   "author_year": "Museo Nacional Thyssen-Bornemisza",
+   "artist_period": "1929 (Paris, transicao para o construtivismo)",
+   "artwork_id": "Madera planos de color, 1929",
+   "materials": [
+    "oleo diluido",
+    "madeira"
+   ],
+   "confidence": "alta para esta obra",
+   "page": null,
+   "url": "https://www.museothyssen.org/coleccion/artistas/torres-garcia-joaquin/madera-planos-color"
+  },
+  {
+   "claim": "No Arte Mediterraneo (1906-1915, Barcelona) emprega um 'color mitigado'.",
+   "source_id": "T16",
+   "quote_or_summary": "\"emplea un color mitigado que lo aleja de la tradicion pictorica dominante desde el Renacimiento\"",
+   "source_type": "texto de museu",
+   "author_year": "Museo Torres Garcia",
+   "artist_period": "1906-1915, Barcelona",
+   "confidence": "alta para o periodo; formulacao generica",
+   "page": null,
+   "url": "https://www.torresgarcia.org.uy/exposiciones/actuales/arte-mediterraneo/arte-mediterraneo.php"
+  }
+ ]
+}

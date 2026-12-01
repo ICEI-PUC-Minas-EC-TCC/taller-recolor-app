@@ -92,8 +92,8 @@ The real application, driven by Playwright with the same decision rules, reprodu
 ### Run
 
 ```bash
-git clone https://github.com/LucasPBAlves/recolor-app-v4-vite
-cd recolor-app-v4-vite
+git clone https://github.com/ICEI-PUC-Minas-EC-TCC/taller-recolor-app
+cd taller-recolor-app
 npm install
 npm run dev
 ```
@@ -151,6 +151,7 @@ src/
 docs/
   architecture.md, findings.md, roadmap.md
   images/                   figures used in this README
+  fontes/regras_pictoricas.json   rule base read by the colour chat
   Taller_technical_update.pdf
 test paintings/             grayscale / colour pairs
 ```

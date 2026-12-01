@@ -107,7 +107,7 @@ contam como do especialista.`;
 
 const OLLAMA = process.env.TALLER_OLLAMA_URL || "http://127.0.0.1:11434";
 const LOCAL_MODEL = process.env.TALLER_LOCAL_MODEL || "qwen2.5:7b";
-const RULES_FILE = path.join(__dirname, "docs", "TCC", "fontes", "regras_pictoricas.json");
+const RULES_FILE = path.join(__dirname, "docs", "fontes", "regras_pictoricas.json");
 
 // The rule base, numbered R1..Rn. Ten rules fit in the prompt whole; ranking
 // them against the question is for when the base outgrows that.

@@ -44,7 +44,7 @@ export interface AiLocalStatus {
 }
 
 // A rule from the Taller rule base the local model cited (ai-main.cjs reads
-// docs/TCC/fontes/regras_pictoricas.json).
+// docs/fontes/regras_pictoricas.json).
 export interface AiSource {
     id: string;
     label: string;   // "Morassi 2004, p. 107"
