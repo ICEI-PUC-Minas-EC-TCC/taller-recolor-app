@@ -1,0 +1,275 @@
+/* Self-hosted (no network calls at runtime — see docs/findings.md for why
+   that matters in this app specifically). The @fontsource imports live in
+   main.tsx, not here: Tailwind v4's own `@import` bundling (Lightning CSS)
+   flattens nested @import'd CSS into this file and loses track of the
+   fontsource packages' relative woff2 `url()` paths when it does, so `vite
+   build` silently emitted CSS pointing at font files it never copied —
+   this app fell back to the browser's default all along without erroring.
+   A plain JS side-effect import in main.tsx goes through Vite's normal CSS
+   asset pipeline instead, which resolves and copies the font files fine. */
+
+@import "tailwindcss";
+
+/* GIMMD design tokens, "graphite" refresh — see
+   Recolor — Redesign do Editor/Recolor - Redesign.dc.html (canvas 2A) and
+   docs/GIMMD_Design_System_Taller_Constructivo_v2.md section 27/50.
+   Components should consume these (bg-surface-2, text-fg-secondary, etc.),
+   not raw hex — see docs/architecture.md.
+
+   THE RULE THIS REFRESH ENCODES: Taller is not brown. Taller is neutral
+   graphite, and colour enters as pigment. Previously background, bars,
+   panels, borders, secondary text and disabled states were all in the same
+   warm family, so the ochre stopped reading as pigment and started reading
+   as simply "the colour of the software". Every neutral below is now a
+   true graphite; the five pigments are the only chromatic values, and
+   ochre in particular is rationed (see "ochre budget" below).
+
+   THE OCHRE BUDGET — ochre means "active decision / primary action", and
+   nothing else. It is allowed on: the primary action of a screen (Export,
+   Create layer), the genuinely selected tool, the selected document tab,
+   a slider handle, and the current segmentation selection on the canvas.
+   It is NOT for: hover states, borders in general, underlines, auxiliary
+   text, view-mode toggles, or "boundaries the algorithm found". If ochre
+   is everywhere, the user cannot tell selected from actionable from
+   branded — which is exactly the state this refresh fixes. */
+@theme {
+    /* --- Brand pigments -------------------------------------------------
+       The ONLY chromatic colours in the app. Torres-García's five (see
+       palette.ts DEFAULT_SWATCHES); everything else is graphite. Ochre is
+       load-bearing semantically now — see the "ochre budget" note below. */
+    --color-sun: #D9A227;
+    --color-sun-hover: #E4B03F;
+    --color-sun-pressed: #B8871C;
+    --color-ochre: #D9A227;
+    --color-vermilion: #C2452D;
+    --color-terracotta: #D9674D;
+    --color-ocean: #215C7E;
+    --color-teal: #2E7256;
+    /* "Papel" — no longer the colour of all text (that is what made the
+       interface read as brown). It is now reserved: the mat around the
+       artwork, branding, editorial headlines. */
+    --color-paper: #EDE6D6;
+    --color-bone: #EDE6D6;
+    /* Text/icons sitting ON a pigment fill. Neutral near-black, not the
+       warm #16130E it used to be — a warm ink on ochre reads as brown. */
+    --color-ink: #141517;
+
+    /* --- Graphite neutrals ----------------------------------------------
+       The whole chrome of the app, deliberately NOT in the pigment family:
+       a neutral bench, so that the pigments on it look like pigment. Very
+       slightly warm-neutral (r>b by 1-2), not the blue-grey of a generic
+       dashboard, but with no brown left anywhere in the ramp.
+
+       Luminance ramp, darkest to lightest:
+         bg → surface (bars) → surface-2 (inspector) → surface-3/4
+         (elevated) → canvas (the work surface, deliberately the lightest) */
+    --color-bg: #111213;         /* app background, inactive tab strip */
+    --color-surface: #171819;    /* top bar, tool rail, context bar, status bar */
+    --color-surface-2: #1B1D1E;  /* right inspector panel */
+    --color-surface-3: #222426;  /* elevated: menus, tooltips, active tool, rows */
+    --color-surface-4: #2E3133;  /* hover on an elevated surface */
+    /* The pasteboard around the painting. Lighter than every piece of
+       chrome on purpose (Adobe/Figma do the same): it creates a perceptual
+       "work surface" instead of one uniform field of dark panels. */
+    --color-canvas: #292B2D;
+
+    /* --- Borders: three levels, and most things get NONE ----------------
+       Having removed the brown there is an opposite failure available —
+       the interface turning into a grid of grey lines. So: `subtle` is the
+       default for ordinary divisions inside a panel (it should be barely
+       perceptible, it is separating, not framing), `border` is for the
+       edges of panels and for controls, `border-strong` is reserved for
+       focus, the active field, and boundaries that genuinely matter.
+       Nothing gets a box just because it is a group of related things —
+       inside the inspector, alignment and a label do that job. */
+    --color-border-subtle: #26292B;
+    --color-border: #343739;
+    --color-border-strong: #4A4E50;
+
+    /* --- Text: exactly three levels -------------------------------------
+       Primary / secondary / disabled, and nothing in between — the previous
+       four-plus shades of warm grey are what made half the interface look
+       switched off. Anything a user is meant to READ is fg or fg-secondary;
+       fg-disabled is for genuinely inert things only (dead menu items,
+       empty-state glyphs), never for labels or hints. */
+    --color-fg: #F0EDE6;
+    --color-fg-secondary: #A7A6A1;
+    --color-fg-disabled: #656764;
+
+    /* Semantic (kept distinct from brand — see design doc 5.3/5.4:
+       user/data colors must never look like system state) */
+    --color-success: #53A57C;
+    --color-warning: #D9A227;
+    --color-danger: #D9674D;
+    --color-info: #4A91B8;
+
+    /* Selection markers — foreground/background strokes on the canvas
+       (mockup token row "fg/bg — marcadores foreground/background") */
+    --color-fg-mark: #53A57C;
+    --color-bg-mark: #D9674D;
+
+    /* SAM2 accent — the mockup's own dark-mode contrast fix (2.7:1 → 5.5:1
+       over black), used wherever the SAM backend needs to be distinguished
+       from Higra's ochre */
+    --color-sam2: #4A91B8;
+
+    /* Radius — "square = system, always" (mockup 2A grammar). Every button/
+       panel/field/tool in the app is chrome, not matter, so this is 0
+       across the board; circular "matter" (pigments, FG/BG markers,
+       handles) uses Tailwind's fixed rounded-full instead, untouched by
+       this token. */
+    --radius-xs: 0px;
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-brand: 0px;
+
+    /* Typography */
+    --font-ui: "Archivo", "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-label: "Archivo Narrow", "Archivo", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", monospace;
+
+    /* --- Motion ---------------------------------------------------------
+       One curve, and durations that go up with how much of the screen the
+       change involves:
+         hover                100-120ms
+         selection / toggle   120-150ms
+         inspector block      160-180ms
+         panel open/close     180-220ms
+         tooltip              400ms delay, 100ms in
+       Motion here explains a change of state. It never decorates, and it
+       never touches the work: the segmentation boundary, the mask under
+       the cursor, wheel zoom, the FG/BG markers and the canvas while the
+       user is painting are all deliberately un-animated — an artistic tool
+       has to answer the hand immediately. */
+    --ease-taller: cubic-bezier(0.2, 0, 0, 1);
+}
+
+body {
+    font-family: var(--font-ui);
+}
+
+/* One deliberate focus style everywhere, instead of the browser default —
+   which on this machine renders as a thick box that visibly lingers on a
+   button after a plain mouse click (reported: the hamburger menu button
+   "stays half-selected"). :focus-visible was tried first and measured to
+   still match <button> after a real, CDP-trusted mouse click in this
+   Chromium build (Electron 37) — not the "keyboard-only" signal it's
+   supposed to be, so it can't be trusted here. main.tsx instead tags
+   <html> with .using-keyboard only while Tab-navigating (removed on any
+   pointer press) and this is scoped to that, which is correct regardless
+   of the browser's own heuristic. */
+button, a, [role="button"], [tabindex] {
+    outline: none;
+}
+html.using-keyboard button:focus,
+html.using-keyboard a:focus,
+html.using-keyboard [role="button"]:focus,
+html.using-keyboard [tabindex]:focus {
+    outline: 2px solid var(--color-sun);
+    outline-offset: 1px;
+}
+
+/* The OS scrollbar reads as foreign against a fully custom-chrome app —
+   thin, square, and on-palette everywhere something scrolls (sidebar,
+   Home's recent list, menus). Webkit-only, which is fine: this only ever
+   runs inside Electron/Chromium. */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+}
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+*::-webkit-scrollbar-track {
+    background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+    background-color: var(--color-border-strong);
+    border: 2px solid var(--color-surface-2);
+}
+*::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-fg-muted);
+}
+*::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+/* Small, reusable entrance animations — used by modals/panels (Onboarding,
+   ColorPicker) so they arrive instead of just appearing. Exit isn't
+   animated (these unmount on close, not worth the state machine it'd take
+   to delay that) — the entrance is what makes the app feel alive. */
+@keyframes fade-in {
+    from { opacity: 0; }
+}
+@keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96) translateY(4px); }
+}
+.animate-fade-in {
+    animation: fade-in 150ms var(--ease-taller);
+}
+.animate-scale-in {
+    animation: scale-in 180ms var(--ease-taller);
+}
+
+/* An inspector block arriving. It runs on mount only — a block appears
+   when the state behind it appears (a selection exists, a layer became
+   active), so this reads as the panel answering what the user just did
+   rather than as a panel that animates all the time. */
+@keyframes block-in {
+    from { opacity: 0; transform: translateY(-4px); }
+}
+.animate-block-in {
+    animation: block-in 180ms var(--ease-taller);
+}
+
+/* Sliders: neutral track, ochre HANDLE. `accent-color: sun` (what this used
+   to be) paints the whole filled track ochre too, which put a bright yellow
+   bar in the context bar and the inspector at all times — part of the
+   "everything is yellow" problem. The handle is the thing the user grabs
+   and therefore the thing that earns the pigment; the track is chrome.
+   Webkit-only selectors are fine here: this only ever runs in Electron. */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    background: transparent;
+    cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+    height: 2px;
+    background: var(--color-border-strong);
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 11px;
+    height: 11px;
+    margin-top: -4.5px;
+    border-radius: 9999px;
+    background: var(--color-sun);
+    transition: background-color 120ms ease-out, transform 120ms ease-out;
+}
+input[type="range"]:hover::-webkit-slider-thumb {
+    background: var(--color-sun-hover);
+    transform: scale(1.12);
+}
+input[type="range"]:active::-webkit-slider-thumb {
+    background: var(--color-sun-pressed);
+}
+input[type="range"]:disabled::-webkit-slider-thumb {
+    background: var(--color-fg-disabled);
+}
+
+/* Section heading shared by every block in the inspector — the panel is one
+   continuous contextual column now (no tabs), so the headings are what give
+   it structure and they have to be identical everywhere. */
+.section-label {
+    font-family: var(--font-label);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-fg-secondary);
+}
